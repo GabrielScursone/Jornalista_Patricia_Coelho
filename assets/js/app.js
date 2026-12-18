@@ -387,7 +387,8 @@
     const cur = [];
     const primeira = MATERIAS[0];
     cur.push(['A primeira no arquivo', primeira]);
-    const longa = MATERIAS.reduce((b, m) => ((m.p || 0) > (b.p || 0) ? m : b), MATERIAS[0]);
+    const avulsas = MATERIAS.filter((m) => m.tipo !== 'coletanea');
+    const longa = avulsas.reduce((b, m) => ((m.p || 0) > (b.p || 0) ? m : b), avulsas[0]);
     if (longa.p) cur.push([`A mais longa, com ${fmt(longa.p)} palavras`, longa]);
     const porDia = new Map();
     MATERIAS.forEach((m) => porDia.set(m.d, (porDia.get(m.d) || 0) + 1));
