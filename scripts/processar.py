@@ -112,8 +112,8 @@ def coautoria(autor):
     if not autor or supervisao(autor):
         return ""
     resto = RX_AUTORA.sub("", autor)
-    resto = re.sub(r"^\s*(e|,|/|\+|&)\s*", "", resto.strip())
-    resto = re.sub(r"\s*(e|,|/|\+|&)\s*$", "", resto.strip())
+    resto = re.sub(r"^(e\s+|[,/+&]\s*)", "", resto.strip())
+    resto = re.sub(r"(\s+e|\s*[,/+&])$", "", resto.strip())
     resto = re.sub(r"\s+", " ", resto).strip(" ,/-")
     return resto
 
