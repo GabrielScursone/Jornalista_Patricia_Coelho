@@ -308,6 +308,7 @@ a:hover { text-decoration-thickness: 2px; }
 .filtros .contagem { margin-left: auto; color: var(--tinta-2); font-size: 0.95rem; align-self: center; font-variant-numeric: tabular-nums; }
 
 .lista-anos { margin-top: 8px; }
+.ano-bloco { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
 .ano-bloco h3 {
   font-family: var(--serifa); font-weight: 500; font-size: 2rem; line-height: 1;
   margin: 36px 0 4px; display: flex; align-items: baseline; gap: 14px;

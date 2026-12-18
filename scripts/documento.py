@@ -58,7 +58,7 @@ def main():
     saida.parent.mkdir(parents=True, exist_ok=True)
     dados = json.loads((RAIZ / "data" / "materias.json").read_text(encoding="utf-8"))
     temas = {t["id"]: t["nome"] for t in dados["temas"]}
-    materias = sorted(dados["materias"], key=lambda m: (m["d"], m["h"]), reverse=True)
+    materias = sorted(dados["materias"], key=lambda m: (m["d"], m.get("h", "")), reverse=True)
     total = len(materias)
     tipos = Counter(m["tipo"] for m in materias)
     no_portal = tipos.get("noticia", 0)
@@ -123,6 +123,8 @@ def main():
             notas = []
             if m.get("co"):
                 notas.append(f"Em parceria com {m['co']}")
+            if m.get("sup"):
+                notas.append(f"Texto de {m['sup']}, com supervisão dela")
             if m["tipo"] in ONDE:
                 notas.append(f"Publicada no {ONDE[m['tipo']]}")
             if notas:

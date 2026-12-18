@@ -222,7 +222,7 @@
     const blocos = [
       [fmt(total), 'matérias assinadas'],
       [`${anoFim - anoIni + 1} anos`, `de ${anoIni} a ${anoFim} no portal`],
-      [`${fmt(Math.round(palavras / 1000))} mil`, 'palavras escritas, mais ou menos'],
+      [`${fmt(Math.round(palavras / 1000))} mil`, 'palavras publicadas com a assinatura dela'],
       [fmt(topo[1]), `matérias em ${MESES[tm]} de ${ta}, o mês mais intenso`],
     ];
     $('#numeros').replaceChildren(...blocos.map(([v, r]) => el('div', { class: 'numero' }, el('span', { class: 'valor', text: v }), el('span', { class: 'rotulo', text: r }))));
@@ -259,7 +259,8 @@
     const anos = [];
     for (let a = MATERIAS[0].ano; a <= MATERIAS[MATERIAS.length - 1].ano; a++) anos.push(a);
     const cont = new Map(anos.map((a) => [a, 0]));
-    MATERIAS.forEach((m) => cont.set(m.ano, cont.get(m.ano) + 1));
+    const noPortal = new Map(anos.map((a) => [a, 0]));
+    MATERIAS.forEach((m) => { cont.set(m.ano, cont.get(m.ano) + 1); if (m.tipo === 'noticia') noPortal.set(m.ano, noPortal.get(m.ano) + 1); });
     const max = Math.max(...cont.values());
     const W = Math.max(300, Math.round(area.clientWidth || 640)), H = 250, base = 214, topoUtil = 26;
     const banda = W / anos.length;
@@ -283,7 +284,7 @@
       const rot = sv('text', { class: 'rotulo-txt', x: cx, y: base + 20, 'text-anchor': 'middle' });
       rot.textContent = banda < 46 ? `'${String(a).slice(2)}` : String(a);
       g.append(alvo, barra, valor, rot);
-      const texto = contexto && contexto[a] ? `${fmt(v)} de ${fmt(contexto[a])} notícias da Saúde no portal` : `${fmt(v)} matérias`;
+      const texto = contexto && contexto[a] ? `${fmt(v)} matérias. No portal, foram ${fmt(noPortal.get(a))} das ${fmt(contexto[a])} notícias da Saúde naquele ano.` : `${fmt(v)} matérias`;
       g.addEventListener('pointermove', (e) => mostrarDica(e, String(a), texto));
       g.addEventListener('pointerleave', esconderDica);
       g.addEventListener('focus', () => mostrarDicaEm(barra, String(a), texto));
@@ -294,16 +295,18 @@
       svg.append(g);
     });
     // tabela equivalente
-    const linhas = anos.map((a) => el('tr', null, el('td', { text: String(a) }), contexto ? el('td', { text: contexto[a] ? fmt(contexto[a]) : '' }) : null, el('td', { text: fmt(cont.get(a)) })));
+    const linhas = anos.map((a) => el('tr', null, el('td', { text: String(a) }), el('td', { text: fmt(cont.get(a)) }), contexto ? el('td', { text: contexto[a] ? fmt(contexto[a]) : '' }) : null));
     const tabela = el('table', { class: 'tabela-simples' },
-      el('thead', null, el('tr', null, el('th', { text: 'Ano' }), contexto ? el('th', { text: 'Notícias da Saúde' }) : null, el('th', { text: 'Matérias dela' }))),
+      el('thead', null, el('tr', null, el('th', { text: 'Ano' }), el('th', { text: 'Matérias dela' }), contexto ? el('th', { text: 'Notícias da Saúde no portal' }) : null)),
       el('tbody', null, ...linhas));
     area.replaceChildren(svg, el('details', null, el('summary', { text: 'Ver os números em tabela' }), tabela));
     const pico = anos.reduce((b, a) => (cont.get(a) > cont.get(b) ? a : b), anos[0]);
     let sub = `O ano com mais matérias foi ${pico}, com ${fmt(cont.get(pico))}.`;
     if (contexto && contexto[pico]) {
-      const parte = cont.get(pico) / contexto[pico];
-      sub += ` Naquele ano, ${parte >= 0.2 ? `uma em cada ${Math.round(1 / parte)}` : `${Math.round(parte * 100)}%`} das notícias da Saúde no portal tinha a assinatura dela.`;
+      const parte = noPortal.get(pico) / contexto[pico];
+      sub += parte >= 0.2
+        ? ` Naquele ano, uma em cada ${Math.round(1 / parte)} notícias da Saúde no portal tinha a assinatura dela.`
+        : ` Naquele ano, ${Math.round(parte * 100)}% das notícias da Saúde no portal tinham a assinatura dela.`;
     }
     $('#anos-sub').textContent = sub;
   }
@@ -418,6 +421,7 @@
     const tema = TEMAS.get(m.tema);
     const extras = [];
     if (m.co) extras.push(`Em parceria com ${m.co}`);
+    if (m.sup) extras.push(`Texto de ${m.sup}, com supervisão dela`);
     if (m.tipo === 'hotsite') extras.push('Publicada no site Onde Está o Aedes');
     if (m.tipo === 'coletanea') extras.push('Coletânea de textos do período');
     if (m.tipo === 'conselho') extras.push('Publicada no site do Conselho Municipal de Saúde');
