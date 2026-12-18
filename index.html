@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrícia Coelho | Uma trajetória em notícias</title>
+  <meta name="description" content="Homenagem à jornalista Patrícia Coelho: as matérias que ela assinou no portal da Prefeitura de Porto Alegre, para reler e guardar.">
+  <meta property="og:title" content="Patrícia Coelho | Uma trajetória em notícias">
+  <meta property="og:description" content="As matérias que a jornalista Patrícia Coelho assinou no portal da Prefeitura de Porto Alegre.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/estilo.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#arquivo">Pular para a lista de matérias</a>
+
+  <div class="envoltorio">
+    <header class="abertura">
+      <h1>Patrícia Coelho</h1>
+      <p class="cargo">Jornalista da Prefeitura de Porto Alegre na Secretaria Municipal de Saúde</p>
+      <div class="dedicatoria" id="dedicatoria">
+        <p>Durante anos, foi pelo texto da Patrícia que Porto Alegre ficou sabendo onde o mosquito da dengue estava, quando começava a campanha de vacinação, como se proteger do calor e o que a Vigilância em Saúde fazia nos bairros. Esta página reúne as matérias que ela assinou no portal da Prefeitura, para ela reler, mostrar para quem quiser e guardar.</p>
+        <p>Obrigado por cada pauta, cada boletim e cada título bem escolhido. Boa aposentadoria, Patrícia!</p>
+        <p class="assinatura">Com carinho, colegas da Prefeitura de Porto Alegre</p>
+      </div>
+    </header>
+
+    <section class="fita" aria-labelledby="fita-titulo">
+      <div class="fita-cabeca">
+        <h2 id="fita-titulo">Cada traço é uma matéria</h2>
+        <p id="fita-periodo"></p>
+      </div>
+      <div class="fita-quadro" id="fita" tabindex="0" role="slider" aria-label="Linha do tempo das matérias. Use as setas para percorrer e Enter para abrir.">
+      </div>
+      <div class="fita-leitura" id="fita-leitura" aria-live="polite">
+        <span class="dica">Passe o mouse sobre a fita para ver cada matéria e clique para abrir. No teclado, use as setas.</span>
+      </div>
+    </section>
+
+    <section class="numeros" id="numeros" aria-label="A trajetória em números"></section>
+
+    <section class="secao" id="destaques" aria-labelledby="destaques-titulo">
+      <header>
+        <h2 id="destaques-titulo">Matérias para reler</h2>
+        <p>Uma seleção que mostra o alcance do trabalho dela, da primeira matéria no portal às coberturas que marcaram a cidade.</p>
+      </header>
+      <div class="capa" id="capa"></div>
+    </section>
+
+    <section class="secao" aria-labelledby="ritmo-titulo">
+      <header>
+        <h2 id="ritmo-titulo">Ano a ano, assunto a assunto</h2>
+        <p>Clique em um ano ou em um tema para ver só essas matérias na lista completa.</p>
+      </header>
+      <div class="graficos">
+        <figure class="grafico" id="grafico-anos" aria-labelledby="anos-titulo">
+          <h3 id="anos-titulo">Matérias por ano</h3>
+          <p class="sub" id="anos-sub"></p>
+          <div class="grafico-area"></div>
+        </figure>
+        <figure class="grafico" id="grafico-temas" aria-labelledby="temas-titulo">
+          <h3 id="temas-titulo">Do que ela mais escreveu</h3>
+          <p class="sub">Cada matéria entra em um tema só, o principal.</p>
+          <div class="grafico-area"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao" id="arquivo" aria-labelledby="arquivo-titulo">
+      <header>
+        <h2 id="arquivo-titulo">Todas as matérias</h2>
+        <p>Cada título abre a matéria original no portal da Prefeitura.</p>
+      </header>
+      <form class="filtros" id="filtros" role="search" onsubmit="return false">
+        <div class="campo">
+          <label for="busca">Buscar no título</label>
+          <input id="busca" type="search" placeholder="Ex.: vacinação, calor, Restinga" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="filtro-ano">Ano</label>
+          <select id="filtro-ano"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-tema">Tema</label>
+          <select id="filtro-tema"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-ordem">Ordem</label>
+          <select id="filtro-ordem">
+            <option value="recentes">Mais recentes primeiro</option>
+            <option value="antigas">Mais antigas primeiro</option>
+          </select>
+        </div>
+        <button type="button" class="botao" id="surpresa">Sortear uma matéria</button>
+        <button type="button" class="botao secundario" id="limpar" hidden>Limpar filtros</button>
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+      </form>
+      <div class="lista-anos" id="lista"></div>
+    </section>
+
+    <section class="secao" id="bastidores" aria-labelledby="bastidores-titulo">
+      <header>
+        <h2 id="bastidores-titulo">Bastidores</h2>
+        <p>Quem trabalhou junto, em que dias da semana as matérias saíam e algumas marcas da trajetória.</p>
+      </header>
+      <div class="bastidores-grade">
+        <div>
+          <h3>Quem editou com ela</h3>
+          <p class="sub">Nomes no crédito de edição das matérias.</p>
+          <ol class="ranking" id="editores"></ol>
+        </div>
+        <div>
+          <h3>Dias da semana</h3>
+          <p class="sub">Em que dia cada matéria foi publicada.</p>
+          <div class="grafico" id="grafico-semana"><div class="grafico-area"></div></div>
+        </div>
+        <div>
+          <h3>Marcas da trajetória</h3>
+          <p class="sub">Recordes e curiosidades do arquivo.</p>
+          <ul class="curiosidades" id="curiosidades"></ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="rodape" id="rodape">
+      <p id="metodo"></p>
+      <p>Esta página não tem ligação oficial com o portal da Prefeitura. Os textos e as fotos das matérias continuam no portal, nos links de cada título.</p>
+      <div class="baixar">
+        <a href="data/materias.csv" download>Baixar a lista em planilha (CSV)</a>
+        <a href="data/materias.json" download>Baixar os dados (JSON)</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="dica-flutuante" id="dica" role="presentation"></div>
+  <noscript><p class="envoltorio">Esta página precisa de JavaScript para mostrar a lista de matérias. A lista também está em data/materias.csv.</p></noscript>
+</body>
+</html>
